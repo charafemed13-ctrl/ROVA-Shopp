@@ -1,5 +1,6 @@
 """HTTP server: JSON API, admin authentication and static storefront serving."""
-import cgi
+from email import policy
+from email.parser import BytesParser
 import csv
 import hashlib
 import hmac
@@ -606,24 +607,29 @@ def h_upload(ctx):
     content_type = ctx.handler.headers.get("Content-Type", "")
     if "multipart/form-data" not in content_type:
         raise ApiError(415, "expected_multipart")
-    environ = {
-        "REQUEST_METHOD": "POST",
-        "CONTENT_TYPE": content_type,
-        "CONTENT_LENGTH": str(len(ctx.body)),
-    }
     try:
-        form = cgi.FieldStorage(
-            fp=io.BytesIO(ctx.body),
-            environ=environ,
-            keep_blank_values=True,
+        header = (
+            b"Content-Type: " + content_type.encode("utf-8", "ignore") + b"\r\n"
+            b"MIME-Version: 1.0\r\n\r\n"
         )
+        msg = BytesParser(policy=policy.default).parsebytes(header + ctx.body)
+        item = None
+        if msg.is_multipart():
+            for part in msg.iter_parts():
+                if part.get_param("name", header="content-disposition") == "file":
+                    item = part
+                    break
+        elif msg.get_param("name", header="content-disposition") == "file":
+            item = msg
     except Exception:
         raise ApiError(400, "invalid_upload")
-    item = form["file"] if "file" in form else None
-    if item is None or not getattr(item, "file", None):
+    if item is None:
         raise ApiError(422, "file_required")
-    raw = item.file.read()
-    return _save_upload(raw, getattr(item, "filename", ""), content_type)
+    filename = item.get_filename() or ""
+    raw = item.get_payload(decode=True)
+    if raw is None:
+        raise ApiError(400, "invalid_upload")
+    return _save_upload(raw, filename, content_type)
 
 
 # ---------------------------------------------------------------------------
