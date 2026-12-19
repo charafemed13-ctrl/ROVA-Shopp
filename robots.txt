@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /order.html
+Disallow: /success.html
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /api/
+Disallow: /server/
