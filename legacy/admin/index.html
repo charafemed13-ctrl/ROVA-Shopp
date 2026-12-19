@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ROVA — لوحة الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">ROVA</span>
+        <div>
+          <div class="brand-name">ROVA</div>
+          <span class="brand-sub">إدارة المتجر</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="التنقل">
+        <span class="nav-label">الإدارة</span>
+        <a href="#overview" data-section="overview" class="is-active">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          نظرة عامة
+        </a>
+        <a href="#orders" data-section="orders">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg>
+          الطلبات
+          <span class="pill" id="nav-orders-count">0</span>
+        </a>
+        <a href="#stock" data-section="stock">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+          المخزون
+          <span class="pill" id="nav-low-count" hidden>0</span>
+        </a>
+        <a href="#prices" data-section="prices">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg>
+          الأسعار
+        </a>
+        <a href="#products" data-section="products">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/></svg>
+          إدارة المنتجات
+        </a>
+        <a href="#customers" data-section="customers">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          العملاء
+        </a>
+        <a href="#site" data-section="site">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          تخصيص الموقع
+        </a>
+        <a href="#analytics" data-section="analytics">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg>
+          التحليلات
+        </a>
+        <span class="nav-label">النظام</span>
+        <a href="#settings" data-section="settings">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+          الإعدادات
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="sidebar-link" href="../index.html" target="_blank" rel="noopener">↗ عرض المتجر</a>
+        <div class="sidebar-user">
+          <span class="avatar">AD</span>
+          <div>
+            <b>المدير</b>
+            <span>admin</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button" style="color:#fff;border-color:rgba(255,255,255,.18)">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-sm btn-icon menu-btn" id="menu-btn" type="button" aria-label="القائمة">☰</button>
+        <div>
+          <h1 id="page-title">نظرة عامة</h1>
+          <div class="sub" id="page-sub">ملخّص مباشر لأداء المتجر</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm" id="refresh-btn" type="button">تحديث</button>
+          <span class="badge gold">مدير</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ============================================================ OVERVIEW -->
+        <section class="section is-on" id="section-overview">
+          <div class="alert" id="low-stock-alert" hidden>
+            <strong>تنبيه مخزون:</strong>
+            <span id="low-stock-text"></span>
+          </div>
+
+          <div class="grid-stats">
+            <article class="stat is-gold">
+              <span class="k">إجمالي الإيرادات</span>
+              <span class="v num" id="stat-revenue">—</span>
+              <span class="d">كل الطلبات غير الملغاة</span>
+            </article>
+            <article class="stat">
+              <span class="k">إجمالي الطلبات</span>
+              <span class="v num" id="stat-orders">—</span>
+              <span class="d">منذ البداية</span>
+            </article>
+            <article class="stat">
+              <span class="k">قيد الانتظار</span>
+              <span class="v num" id="stat-pending">—</span>
+              <span class="d">تحتاج تأكيداً</span>
+            </article>
+            <article class="stat">
+              <span class="k">مؤكدة</span>
+              <span class="v num" id="stat-confirmed">—</span>
+              <span class="d">جاهزة للتحضير</span>
+            </article>
+            <article class="stat">
+              <span class="k">ملغاة</span>
+              <span class="v num" id="stat-cancelled">—</span>
+              <span class="d">أُعيد مخزونها</span>
+            </article>
+            <article class="stat">
+              <span class="k">الوحدات المباعة</span>
+              <span class="v num" id="stat-units">—</span>
+              <span class="d">بعد التسليم</span>
+            </article>
+            <article class="stat">
+              <span class="k">الكميات المحجوزة</span>
+              <span class="v num" id="stat-reserved">—</span>
+              <span class="d">طلبات نشطة</span>
+            </article>
+            <article class="stat">
+              <span class="k">المخزون المتاح</span>
+              <span class="v num" id="stat-available">—</span>
+              <span class="d">قابل للبيع الآن</span>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>نسبة المبيعات والأداء</h2>
+                <div class="sub">المباع مقابل إجمالي المخزون الأولي</div>
+              </div>
+              <span class="spacer"></span>
+              <span class="badge gold" id="stat-growth">—</span>
+            </div>
+            <div class="panel-body">
+              <div class="row" style="justify-content:space-between;margin-bottom:8px">
+                <span class="muted small">نسبة البيع</span>
+                <b class="num" id="sales-pct">0%</b>
+              </div>
+              <div style="height:10px;background:var(--cream-2);border-radius:999px;overflow:hidden">
+                <div id="sales-bar" style="height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .5s"></div>
+              </div>
+              <div class="kpi-row" style="margin-top:18px">
+                <div class="kpi"><div class="k">إيرادات اليوم</div><div class="v num" id="stat-today">—</div></div>
+                <div class="kpi"><div class="k">متوسط الطلب</div><div class="v num" id="stat-avg">—</div></div>
+                <div class="kpi"><div class="k">طلبات اليوم</div><div class="v num" id="stat-today-orders">—</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div><h2>الإيرادات — آخر 14 يوماً</h2><div class="sub">الطلبات غير الملغاة</div></div>
+              </div>
+              <div class="chart-box" id="overview-chart"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <div><h2>أحدث الطلبات</h2><div class="sub">آخر 5 طلبات</div></div>
+                <span class="spacer"></span>
+                <a class="btn btn-ghost btn-sm" href="#orders" data-section="orders">عرض الكل</a>
+              </div>
+              <div class="panel-body tight">
+                <div class="table-wrap">
+                  <table class="data" style="min-width:520px">
+                    <thead><tr><th>المرجع</th><th>الزبون</th><th>المجموع</th><th>الحالة</th></tr></thead>
+                    <tbody id="recent-orders"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== ORDERS -->
+        <section class="section" id="section-orders">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>إدارة الطلبات</h2><div class="sub" id="orders-count">—</div></div>
+              <span class="spacer"></span>
+              <a class="btn btn-ghost btn-sm" href="/api/admin/orders.csv" id="orders-csv">تصدير CSV</a>
+            </div>
+            <div class="panel-body">
+              <div class="toolbar">
+                <div class="field grow">
+                  <label for="order-search">بحث</label>
+                  <input id="order-search" type="search" placeholder="الاسم، الهاتف، البريد، المرجع، البلدية…" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="order-status">الحالة</label>
+                  <select id="order-status">
+                    <option value="">كل الحالات</option>
+                    <option value="pending">قيد الانتظار</option>
+                    <option value="confirmed">مؤكد</option>
+                    <option value="preparing">قيد التحضير</option>
+                    <option value="shipped">تم الشحن</option>
+                    <option value="delivered">تم التسليم</option>
+                    <option value="cancelled">ملغى</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="order-sort">الترتيب</label>
+                  <select id="order-sort">
+                    <option value="date_desc">الأحدث أولاً</option>
+                    <option value="date_asc">الأقدم أولاً</option>
+                    <option value="total_desc">الأعلى مبلغاً</option>
+                    <option value="total_asc">الأدنى مبلغاً</option>
+                    <option value="name">الاسم (أ-ي)</option>
+                  </select>
+                </div>
+                <button class="btn btn-gold" id="orders-refresh" type="button">تطبيق</button>
+              </div>
+            </div>
+            <div class="panel-body tight">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>المرجع / التاريخ</th>
+                      <th>الزبون</th>
+                      <th>الموقع</th>
+                      <th>المنتجات</th>
+                      <th>المجموع</th>
+                      <th>الحالة</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty" id="orders-empty" hidden>
+                <strong>لا توجد طلبات مطابقة</strong>
+                جرّب تغيير البحث أو الفلتر.
+              </div>
+              <div class="pager">
+                <span id="orders-page">—</span>
+                <button class="btn btn-ghost btn-sm" id="orders-prev" type="button">السابق</button>
+                <button class="btn btn-ghost btn-sm" id="orders-next" type="button">التالي</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== STOCK -->
+        <section class="section" id="section-stock">
+          <div class="alert" id="stock-alert" hidden>
+            <strong>مخزون منخفض:</strong>
+            <span id="stock-alert-text"></span>
+          </div>
+          <div class="stock-grid" id="stock-grid"></div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>حركات المخزون</h2><div class="sub">سجل كامل لكل إضافة أو حجز أو بيع</div></div>
+              <span class="spacer"></span>
+              <div class="field" style="min-width:180px">
+                <select id="movement-product">
+                  <option value="">كل المنتجات</option>
+                  <option value="noir">ROVA Noir</option>
+                  <option value="blanc">ROVA Blanc</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel-body tight">
+              <div class="table-wrap">
+                <table class="data" style="min-width:720px">
+                  <thead>
+                    <tr><th>التاريخ</th><th>المنتج</th><th>النوع</th><th>الكمية</th><th>بعد الحركة (أولي / مباع / محجوز)</th><th>ملاحظة</th></tr>
+                  </thead>
+                  <tbody id="movements-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty" id="movements-empty" hidden><strong>لا توجد حركات بعد</strong>ستظهر هنا كل عملية مخزون.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================== PRICES -->
+        <section class="section" id="section-prices">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>أسعار المنتجات</h2><div class="sub">تُحدَّث الأسعار في المتجر فور الحفظ</div></div>
+            </div>
+            <div class="panel-body">
+              <div class="stock-grid">
+                <div class="panel" style="box-shadow:none">
+                  <div class="panel-body">
+                    <div class="stock-title" style="margin-bottom:14px">
+                      <span class="stock-swatch noir"></span>
+                      <div><h3>ROVA Noir</h3><span class="price">سعر الزجاجة الواحدة</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="price-noir">السعر (DZD)</label>
+                      <input id="price-noir" type="number" min="100" max="1000000" step="50">
+                      <span class="hint" id="pair-preview-noir">—</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel" style="box-shadow:none">
+                  <div class="panel-body">
+                    <div class="stock-title" style="margin-bottom:14px">
+                      <span class="stock-swatch blanc"></span>
+                      <div><h3>ROVA Blanc</h3><span class="price">سعر الزجاجة الواحدة</span></div>
+                    </div>
+                    <div class="field">
+                      <label for="price-blanc">السعر (DZD)</label>
+                      <input id="price-blanc" type="number" min="100" max="1000000" step="50">
+                      <span class="hint" id="pair-preview-blanc">—</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="divider" style="margin:20px 0">
+
+              <div class="row">
+                <div class="field" style="max-width:280px">
+                  <label for="price-discount">خصم زجاجتين من نفس اللون (DZD)</label>
+                  <input id="price-discount" type="number" min="0" max="100000" step="50">
+                  <span class="hint">سعر الزجاجتين = ضعف السعر − الخصم</span>
+                </div>
+                <span class="grow"></span>
+                <button class="btn btn-gold" id="price-save" type="button">حفظ الأسعار</button>
+              </div>
+              <p class="small muted" id="prices-status" style="margin:12px 0 0">—</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== PRODUCTS MGMT -->
+        <section class="section" id="section-products">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>إدارة المنتجات</h2><div class="sub">إضافة، تعديل، إلغاء تفعيل أو حذف المنتجات</div></div>
+              <span class="spacer"></span>
+              <button class="btn btn-gold" id="product-add-btn" type="button">+ إضافة منتج</button>
+            </div>
+            <div class="panel-body tight">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>الصورة</th><th>الاسم</th><th>السعر</th><th>الترويجي</th><th>المخزون</th><th>الحالة</th><th></th></tr></thead>
+                  <tbody id="products-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty" id="products-empty" hidden><strong>لا توجد منتجات</strong></div>
+            </div>
+          </div>
+
+          <div class="panel" id="product-form-panel" hidden>
+            <div class="panel-head"><div><h2 id="product-form-title">منتج جديد</h2></div></div>
+            <div class="panel-body">
+              <form id="product-form" class="field" style="gap:14px">
+                <input type="hidden" id="pf-id">
+                <div class="row">
+                  <div class="field grow"><label>الاسم (AR)</label><input id="pf-name-ar" required></div>
+                  <div class="field grow"><label>الاسم (FR)</label><input id="pf-name-fr" required></div>
+                </div>
+                <div class="row">
+                  <div class="field grow"><label>الوصف (AR)</label><textarea id="pf-desc-ar" rows="3"></textarea></div>
+                  <div class="field grow"><label>الوصف (FR)</label><textarea id="pf-desc-fr" rows="3"></textarea></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label>السعر (DZD)</label><input id="pf-price" type="number" min="100" required></div>
+                  <div class="field"><label>السعر الترويجي (DZD)</label><input id="pf-promo" type="number" min="0"></div>
+                  <div class="field"><label>الفئة</label><input id="pf-category" value="perfume"></div>
+                  <div class="field"><label>اللون/التنوع</label><input id="pf-color"></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label>المخزون الأولي</label><input id="pf-stock" type="number" min="0" value="0"></div>
+                  <div class="field"><label>حد التنبيه</label><input id="pf-low" type="number" min="0" value="5"></div>
+                  <div class="field"><label>الترتيب</label><input id="pf-sort" type="number" value="99"></div>
+                  <div class="field"><label>الحالة</label><select id="pf-active"><option value="1">نشط</option><option value="0">غير نشط</option></select></div>
+                </div>
+                <div class="field">
+                  <label>صورة المنتج</label>
+                  <input id="pf-image-file" type="file" accept="image/*">
+                  <input id="pf-image" type="hidden">
+                  <div id="pf-image-preview" class="muted small">لا توجد صورة</div>
+                </div>
+                <div class="row end">
+                  <button class="btn btn-ghost" id="pf-cancel" type="button">إلغاء</button>
+                  <button class="btn btn-gold" id="pf-save" type="submit">حفظ المنتج</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== CUSTOMERS -->
+        <section class="section" id="section-customers">
+          <div class="panel">
+            <div class="panel-head"><div><h2>العملاء</h2><div class="sub" id="customers-count">—</div></div></div>
+            <div class="panel-body tight">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>الولاية</th><th>الطلبات</th><th>إجمالي الإنفاق</th><th>آخر طلب</th></tr></thead>
+                  <tbody id="customers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== SITE CUSTOMIZATION -->
+        <section class="section" id="section-site">
+          <div class="panel">
+            <div class="panel-head"><div><h2>تخصيص الموقع</h2><div class="sub">كل التغييرات تظهر على الموقع public فور الحفظ</div></div></div>
+            <div class="panel-body">
+              <form id="site-form" class="field" style="gap:14px">
+                <h3>الهوية</h3>
+                <div class="row">
+                  <div class="field grow"><label>اسم العلامة</label><input id="s-brand"></div>
+                  <div class="field grow"><label>رابط الشعار</label><input id="s-logo"></div>
+                </div>
+                <div class="row">
+                  <div class="field"><label>اللون الأساسي</label><input id="s-primary" type="color"></div>
+                  <div class="field"><label>لون التمييز</label><input id="s-accent" type="color"></div>
+                </div>
+                <h3>الصفحة الرئيسية</h3>
+                <div class="row">
+                  <div class="field grow"><label>عنوان 1 (AR)</label><input id="s-hero1-ar"></div>
+                  <div class="field grow"><label>عنوان 1 (FR)</label><input id="s-hero1-fr"></div>
+                </div>
+                <div class="row">
+                  <div class="field grow"><label>عنوان 2 (AR)</label><input id="s-hero2-ar"></div>
+                  <div class="field grow"><label>عنوان 2 (FR)</label><input id="s-hero2-fr"></div>
+                </div>
+                <div class="row">
+                  <div class="field grow"><label>نص Hero (AR)</label><textarea id="s-herotext-ar" rows="2"></textarea></div>
+                  <div class="field grow"><label>نص Hero (FR)</label><textarea id="s-herotext-fr" rows="2"></textarea></div>
+                </div>
+                <div class="field"><label>صورة Hero (URL)</label><input id="s-heroimage"></div>
+                <h3>التواصل</h3>
+                <div class="row">
+                  <div class="field grow"><label>WhatsApp</label><input id="s-whatsapp"></div>
+                  <div class="field grow"><label>البريد</label><input id="s-email"></div>
+                  <div class="field grow"><label>الهاتف (عرض)</label><input id="s-phone"></div>
+                </div>
+                <div class="row">
+                  <div class="field grow"><label>Instagram</label><input id="s-instagram"></div>
+                  <div class="field grow"><label>Facebook</label><input id="s-facebook"></div>
+                </div>
+                <h3>التذييل</h3>
+                <div class="row">
+                  <div class="field grow"><label>نص التذييل (AR)</label><textarea id="s-footer-ar" rows="2"></textarea></div>
+                  <div class="field grow"><label>نص التذييل (FR)</label><textarea id="s-footer-fr" rows="2"></textarea></div>
+                </div>
+                <div class="field"><label>حقوق النشر</label><input id="s-copyright"></div>
+                <div class="row end">
+                  <button class="btn btn-gold" id="site-save" type="submit">حفظ التغييرات</button>
+                </div>
+                <p class="small muted" id="site-status">—</p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================== ANALYTICS -->
+        <section class="section" id="section-analytics">
+          <div class="row">
+            <div class="tabs" id="range-tabs">
+              <button type="button" data-range="daily" class="is-on">يومي</button>
+              <button type="button" data-range="weekly">أسبوعي</button>
+              <button type="button" data-range="monthly">شهري</button>
+            </div>
+            <span class="grow"></span>
+            <div class="field" style="min-width:110px"><label>الشهر</label><select id="an-month"></select></div>
+            <div class="field" style="min-width:100px"><label>السنة</label><select id="an-year"></select></div>
+            <button class="btn btn-gold btn-sm" id="an-apply-month" type="button">عرض</button>
+            <span class="badge gold" id="an-range-label">آخر 14 يوماً</span>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi"><div class="k">إجمالي الإيرادات</div><div class="v num" id="an-total-revenue">—</div></div>
+            <div class="kpi"><div class="k">الوحدات المطلوبة</div><div class="v num" id="an-total-units">—</div></div>
+            <div class="kpi"><div class="k">الأكثر مبيعاً</div><div class="v" id="an-best">—</div></div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-head"><div><h2>الإيرادات</h2><div class="sub" id="an-rev-sub">حسب الفترة المختارة</div></div></div>
+              <div class="chart-box" id="analytics-revenue"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div><h2>توزيع المبيعات</h2><div class="sub">الوحدات حسب اللون</div></div></div>
+              <div class="chart-box" id="analytics-donut"></div>
+              <div class="chart-legend" id="analytics-legend" style="padding:0 18px 18px"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>عدد الطلبات</h2><div class="sub">الطلبات غير الملغاة لكل فترة</div></div></div>
+            <div class="chart-box" id="analytics-orders-chart"></div>
+          </div>
+
+          <p class="small muted" id="an-split-note"></p>
+        </section>
+
+        <!-- ============================================================ SETTINGS -->
+        <section class="section" id="section-settings">
+          <div class="charts-grid">
+            <div class="panel">
+              <div class="panel-head"><div><h2>تغيير كلمة المرور</h2><div class="sub">تُلغى كل الجلسات الأخرى بعد الحفظ</div></div></div>
+              <div class="panel-body">
+                <form id="pwd-form" class="field" style="gap:14px" autocomplete="off">
+                  <div class="field">
+                    <label for="pwd-current">كلمة المرور الحالية</label>
+                    <input id="pwd-current" type="password" autocomplete="current-password" required>
+                  </div>
+                  <div class="field">
+                    <label for="pwd-new">كلمة المرور الجديدة</label>
+                    <input id="pwd-new" type="password" minlength="8" autocomplete="new-password" required>
+                    <span class="hint">8 أحرف على الأقل.</span>
+                  </div>
+                  <div class="field">
+                    <label for="pwd-confirm">تأكيد كلمة المرور</label>
+                    <input id="pwd-confirm" type="password" minlength="8" autocomplete="new-password" required>
+                  </div>
+                  <div class="row end">
+                    <button class="btn btn-gold" id="pwd-save" type="submit">حفظ كلمة المرور</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h2>تنبيهات المخزون</h2><div class="sub">الحد الأدنى قبل ظهور التنبيه</div></div></div>
+              <div class="panel-body">
+                <div class="field" style="margin-bottom:14px">
+                  <label for="low-noir">ROVA Noir</label>
+                  <input id="low-noir" type="number" min="0" max="1000" step="1">
+                </div>
+                <div class="field" style="margin-bottom:14px">
+                  <label for="low-blanc">ROVA Blanc</label>
+                  <input id="low-blanc" type="number" min="0" max="1000" step="1">
+                </div>
+                <div class="row end">
+                  <button class="btn btn-gold" id="low-save" type="button">حفظ الحدود</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>الجلسة وقاعدة البيانات</h2><div class="sub">معلومات النظام</div></div></div>
+            <div class="panel-body">
+              <div class="detail-grid">
+                <div class="detail"><span class="k">قاعدة البيانات</span><span class="v">SQLite — server/rova.db</span></div>
+                <div class="detail"><span class="k">تنتهي الجلسة</span><span class="v num" id="session-expires">—</span></div>
+                <div class="detail"><span class="k">المستخدم</span><span class="v">admin</span></div>
+                <div class="detail"><span class="k">الوضع</span><span class="v">إنتاج محلي</span></div>
+              </div>
+              <hr class="divider" style="margin:18px 0">
+              <div class="row">
+                <button class="btn btn-ghost" id="logout-btn-2" type="button">تسجيل الخروج</button>
+                <a class="btn btn-ghost" href="../index.html" target="_blank" rel="noopener">عرض المتجر ↗</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- order detail modal -->
+  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">تفاصيل الطلب</h3>
+        <span class="spacer"></span>
+        <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+  <script src="assets/charts.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

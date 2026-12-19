@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الشروط والخصوصية — ROVA</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("rova_lang") === "fr" ? "fr" : "ar";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">ROVA</p>
+        <h1 data-i18n="legal.title">الشروط والخصوصية</h1>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container narrow legal">
+        <article id="privacy">
+          <h2 data-i18n="legal.privacy.title">سياسة الخصوصية</h2>
+          <p data-i18n="legal.privacy.p1">نجمع فقط المعلومات الضرورية لتنفيذ طلبك: الاسم، الولاية، البلدية، رقم الهاتف والبريد الإلكتروني.</p>
+          <p data-i18n="legal.privacy.p2">لا نبيع بياناتك ولا نشاركها مع أي طرف ثالث خارج شركة التوصيل المسؤولة عن طلبك.</p>
+          <p data-i18n="legal.privacy.p3">يمكنك طلب حذف بياناتك في أي وقت عبر البريد الإلكتروني.</p>
+        </article>
+
+        <article id="terms">
+          <h2 data-i18n="legal.terms.title">شروط البيع</h2>
+          <p data-i18n="legal.terms.p1">الأسعار المعروضة بالدينار الجزائري وتشمل المنتج فقط. سعر التوصيل يُحسب حسب الولاية ويظهر قبل تأكيد الطلب.</p>
+          <p data-i18n="legal.terms.p2">سعر الزجاجتين (7 000 دج) ينطبق على زجاجتين من نفس اللون. اللونان المختلفان يُحسبان بـ 8 000 دج.</p>
+          <p data-i18n="legal.terms.p3">الدفع نقداً عند الاستلام. لا نطلب أي دفع مسبق.</p>
+          <p data-i18n="legal.terms.p4">بتأكيد الطلب، أنت توافق على هذه الشروط وعلى سياسة الخصوصية.</p>
+        </article>
+
+        <a class="link-arrow" href="contact.html" data-i18n="nav.contact">اتصل بنا</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pricing.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="data/algeria.js"></script>
+  <script src="data/delivery.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/premium.js"></script>
+</body>
+</html>

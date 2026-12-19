@@ -1,0 +1,1 @@
+"""ROVA SHOP backend package."""

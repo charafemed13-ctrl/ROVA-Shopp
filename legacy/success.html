@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تم استلام الطلب — ROVA</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("rova_lang") === "fr" ? "fr" : "ar";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section success-section">
+      <div class="container">
+        <div class="success-card" id="success-card">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="eyebrow" data-i18n="success.eyebrow">شكراً لك</p>
+          <h1 data-i18n="success.title">تم استلام طلبك</h1>
+          <p class="success-text" data-i18n="success.text">سنتصل بك قريباً لتأكيد الطلب والعنوان. احتفظ برقم الطلب أدناه.</p>
+
+          <div class="ref-box">
+            <span data-i18n="success.ref">رقم الطلب</span>
+            <strong id="success-ref">—</strong>
+          </div>
+
+          <div id="success-details" class="success-details"></div>
+
+          <div class="success-actions">
+            <a class="btn" id="success-wa" href="#" target="_blank" rel="noopener" data-i18n="success.whatsapp">أرسل الطلب عبر واتساب</a>
+            <button class="btn btn--ghost" type="button" id="success-print" data-i18n="success.print">طباعة</button>
+            <button class="btn btn--ghost" type="button" id="success-copy" data-i18n="success.copy">نسخ الملخص</button>
+          </div>
+
+          <p class="success-note" data-i18n="success.note">لم يكتمل الطلب بعد؟ أرسل الملخص عبر واتساب ليصلنا فوراً.</p>
+          <a class="link-arrow" href="index.html" data-i18n="cta.back">العودة إلى الرئيسية</a>
+        </div>
+
+        <div class="success-empty" id="success-empty" hidden>
+          <p data-i18n="success.empty">لا يوجد طلب لعرضه.</p>
+          <a class="btn" href="shop.html" data-i18n="nav.shop">المتجر</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pricing.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="data/algeria.js"></script>
+  <script src="data/delivery.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/success.js"></script>
+  <script src="assets/js/premium.js"></script>
+</body>
+</html>

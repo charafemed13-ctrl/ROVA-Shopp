@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Dashboard — ROVA SHOP</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="admin-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="admin-wordmark" href="#/overview" aria-label="ROVA SHOP dashboard">
+          <span>ROVA</span>
+          <small>SHOP</small>
+        </a>
+        <button class="icon-btn sidebar-close" type="button" data-act="close-sidebar" aria-label="Close navigation">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Admin sections">
+        <p class="side-label">Overview</p>
+        <button type="button" data-view="overview"><span class="nav-mark">◈</span> Dashboard</button>
+        <button type="button" data-view="analytics"><span class="nav-mark">◔</span> Analytics</button>
+
+        <p class="side-label">Commerce</p>
+        <button type="button" data-view="orders"><span class="nav-mark">▤</span> Orders <em id="nav-order-count" hidden></em></button>
+        <button type="button" data-view="products"><span class="nav-mark">❖</span> Products</button>
+        <button type="button" data-view="inventory"><span class="nav-mark">▦</span> Inventory</button>
+        <button type="button" data-view="customers"><span class="nav-mark">◍</span> Customers</button>
+        <button type="button" data-view="promos"><span class="nav-mark">◇</span> Promotions</button>
+
+        <p class="side-label">Operations</p>
+        <button type="button" data-view="delivery"><span class="nav-mark">▷</span> Delivery</button>
+        <button type="button" data-view="settings"><span class="nav-mark">⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="/" target="_blank" rel="noopener" class="side-link">View storefront ↗</a>
+        <p class="side-user" id="side-user">Signed in as admin</p>
+        <button type="button" class="side-logout" data-act="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" data-act="close-sidebar" hidden></div>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" type="button" data-act="open-sidebar" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <div class="topbar-title">
+          <p class="eyebrow" id="view-eyebrow">Shop overview</p>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="today" id="today-label"></span>
+          <a class="topbar-link" href="/" target="_blank" rel="noopener">Storefront ↗</a>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="view-loading"><span class="spinner" aria-hidden="true"></span><p>Loading the shop…</p></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <script src="/admin/assets/admin.js" defer></script>
+</body>
+</html>

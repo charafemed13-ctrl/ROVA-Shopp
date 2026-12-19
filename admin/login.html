@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin sign in — ROVA SHOP</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-brand">
+      <a class="login-wordmark" href="/">
+        <span>ROVA</span>
+        <small>SHOP</small>
+      </a>
+      <p class="eyebrow">Private shop</p>
+      <h1>Manage the house.</h1>
+      <p class="login-copy">Orders, stock, delivery and the collection — all in one quiet place.</p>
+      <div class="login-lines" aria-hidden="true"></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <p class="eyebrow">Admin access</p>
+        <h2>Sign in</h2>
+        <p class="muted">Use your ROVA administrator credentials.</p>
+        <form id="login-form" autocomplete="on" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input type="text" name="username" id="login-username" value="admin" autocomplete="username" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" id="login-password" autocomplete="current-password" required>
+          </label>
+          <p class="form-error" id="login-error" hidden></p>
+          <button class="btn primary" type="submit" id="login-submit">Enter the shop</button>
+        </form>
+        <p class="login-foot"><a href="/">← Return to the storefront</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/admin/assets/admin-login.js" defer></script>
+</body>
+</html>

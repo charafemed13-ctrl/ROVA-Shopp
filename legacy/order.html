@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إتمام الطلب — ROVA</title>
+  <meta name="description" content="أكمل طلبك: الاسم، الولاية، البلدية، الهاتف والبريد الإلكتروني. الدفع عند الاستلام وتوصيل إلى 58 ولاية.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("rova_lang") === "fr" ? "fr" : "ar";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head page-head--sm">
+      <div class="container">
+        <p class="eyebrow" data-i18n="order.eyebrow">الطلب</p>
+        <h1 data-i18n="order.title">إتمام الطلب</h1>
+        <p class="page-sub" data-i18n="order.text">املأ المعلومات التالية وسنتصل بك لتأكيد الطلب. لا حاجة لإنشاء حساب.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container order-grid">
+
+        <!-- ======================================================= SUMMARY -->
+        <aside class="summary" aria-live="polite">
+          <h2 class="summary-title" data-i18n="summary.title">ملخص الطلب</h2>
+          <div id="summary-lines" class="summary-lines"></div>
+
+          <div class="summary-totals">
+            <div class="sum-row">
+              <span data-i18n="summary.products">المنتجات</span>
+              <span id="sum-products">0 دج</span>
+            </div>
+            <div class="sum-row">
+              <span data-i18n="summary.delivery">التوصيل</span>
+              <span id="sum-delivery" data-i18n="summary.chooseWilaya">اختر الولاية</span>
+            </div>
+            <div class="sum-row sum-row--discount" id="sum-discount-row" hidden>
+              <span data-i18n="summary.discount">التخفيض</span>
+              <span id="sum-discount">0 دج</span>
+            </div>
+            <div class="sum-row sum-row--total">
+              <span data-i18n="summary.total">المجموع</span>
+              <span id="sum-total">0 دج</span>
+            </div>
+          </div>
+
+          <p class="summary-cod"><span class="dot"></span><span data-i18n="summary.cod">الدفع عند الاستلام</span></p>
+          <a class="summary-edit" href="shop.html" data-i18n="summary.edit">تعديل</a>
+        </aside>
+
+        <!-- ========================================================== FORM -->
+        <form class="order-form" id="order-form" novalidate autocomplete="on">
+
+          <fieldset class="form-section">
+            <legend data-i18n="form.section1">معلومات المستلم</legend>
+
+            <div class="field" data-field="name">
+              <label for="name" data-i18n="form.name">الاسم الكامل</label>
+              <input id="name" name="name" type="text" autocomplete="name"
+                     data-i18n-ph="form.name.ph" placeholder="مثال: أحمد بن علي">
+              <p class="field-error" id="err-name" role="alert"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field="wilaya">
+                <label for="wilaya" data-i18n="form.wilaya">الولاية</label>
+                <div class="select-wrap">
+                  <select id="wilaya" name="wilaya" autocomplete="address-level1">
+                    <option value="" data-i18n="form.wilaya.ph">اختر الولاية</option>
+                  </select>
+                </div>
+                <p class="field-error" id="err-wilaya" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="commune">
+                <label for="commune" data-i18n="form.commune">البلدية</label>
+                <div class="select-wrap">
+                  <select id="commune" name="commune" autocomplete="address-level2" disabled>
+                    <option value="" data-i18n="form.commune.phDisabled">اختر الولاية أولاً</option>
+                  </select>
+                </div>
+                <p class="field-error" id="err-commune" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field" data-field="phone">
+                <label for="phone" data-i18n="form.phone">رقم الهاتف</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr"
+                       autocomplete="tel" data-i18n-ph="form.phone.ph" placeholder="05 55 12 34 56">
+                <p class="field-hint" data-i18n="form.phone.hint">رقم جزائري يبدأ بـ 05 أو 06 أو 07</p>
+                <p class="field-error" id="err-phone" role="alert"></p>
+              </div>
+
+              <div class="field" data-field="email">
+                <label for="email" data-i18n="form.email">البريد الإلكتروني</label>
+                <input id="email" name="email" type="email" inputmode="email" dir="ltr"
+                       autocomplete="email" data-i18n-ph="form.email.ph" placeholder="name@gmail.com">
+                <p class="field-hint" data-i18n="form.email.hint">يفضّل Gmail، لكن أي بريد صالح مقبول</p>
+                <p class="field-error" id="err-email" role="alert"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend data-i18n="form.section2">التوصيل</legend>
+
+            <div class="field" data-field="delivery">
+              <span class="label" data-i18n="form.delivery">طريقة التوصيل</span>
+              <div class="radio-cards">
+                <label class="radio-card">
+                  <input type="radio" name="deliveryType" value="home" checked>
+                  <span class="radio-body">
+                    <span class="radio-title" data-i18n="form.deliveryHome">توصيل إلى المنزل</span>
+                    <span class="radio-fee" data-fee="home">—</span>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="deliveryType" value="desk">
+                  <span class="radio-body">
+                    <span class="radio-title" data-i18n="form.deliveryDesk">استلام من مكتب التوصيل</span>
+                    <span class="radio-fee" data-fee="desk">—</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field" data-field="address" id="address-field">
+              <label for="address" data-i18n="form.address">العنوان</label>
+              <input id="address" name="address" type="text" autocomplete="street-address"
+                     data-i18n-ph="form.address.ph" placeholder="الحي، الشارع، رقم المنزل…">
+              <p class="field-error" id="err-address" role="alert"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend data-i18n="form.section3">ملاحظات</legend>
+            <div class="field" data-field="notes">
+              <label for="notes"><span data-i18n="form.notes">ملاحظات إضافية</span> <span class="optional" data-i18n="common.optional">اختياري</span></label>
+              <textarea id="notes" name="notes" rows="3" data-i18n-ph="form.notes.ph" placeholder="أي تفاصيل تساعدنا في التوصيل (اختياري)"></textarea>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--block btn--lg" type="submit" id="submit-btn">
+            <span id="submit-label" data-i18n="form.submit">تأكيد الطلب</span>
+          </button>
+          <p class="form-legal" data-i18n="form.legal">بالضغط على «تأكيد الطلب» فأنت توافق على شروط البيع. الدفع عند الاستلام.</p>
+          <p class="form-secure"><span class="lock" aria-hidden="true">🔒</span> <span data-i18n="form.secure">معلوماتك تُستعمل فقط لتنفيذ الطلب.</span></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pricing.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="data/algeria.js"></script>
+  <script src="data/delivery.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/order.js"></script>
+  <script src="assets/js/premium.js"></script>
+</body>
+</html>

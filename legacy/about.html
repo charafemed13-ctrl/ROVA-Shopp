@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>العلامة — ROVA</title>
+  <meta name="description" content="ROVA علامة عطور جزائرية مستقلة: زجاجتان، الأسود والأبيض، بروح واحدة. تعرّف على قصتنا والتزاماتنا.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("rova_lang") === "fr" ? "fr" : "ar";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow" data-i18n="about.eyebrow">العلامة</p>
+        <h1 data-i18n="about.title">ROVA، باختصار</h1>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container story-grid story-grid--reverse">
+        <div class="story-copy reveal">
+          <p data-i18n="about.p1">ROVA علامة عطور جزائرية مستقلة. بدأت بزجاجتين فقط — الأسود والأبيض — لأننا نؤمن أن الاختيار الحقيقي ليس بين عشرات الروائح، بل بين شخصيتين واضحتين.</p>
+          <p data-i18n="about.p2">نعمل مع مختبرات عطور مختارة، ونركّز على الثبات والنقاء قبل أي شيء آخر. لا نبيع وعوداً، نبيع عطراً يبقى.</p>
+          <p data-i18n="about.p3">كل طلب يُغلّف يدوياً ويُرسل من الجزائر العاصمة إلى أي ولاية، مع الدفع عند الاستلام.</p>
+        </div>
+        <div class="story-media story-media--wide reveal">
+          <img src="images/duo.jpg" alt="ROVA Noir et Blanc" width="1536" height="1024" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="about.values.title">ما نلتزم به</p>
+          <h2 data-i18n="about.values.title">ما نلتزم به</h2>
+        </header>
+        <div class="values-grid">
+          <div class="value-card reveal">
+            <span class="step-num">01</span>
+            <h3 data-i18n="about.v1.title">ثبات طويل</h3>
+            <p data-i18n="about.v1.text">تركيز عالٍ يبقى على الملابس أكثر من 24 ساعة.</p>
+          </div>
+          <div class="value-card reveal">
+            <span class="step-num">02</span>
+            <h3 data-i18n="about.v2.title">تغليف أنيق</h3>
+            <p data-i18n="about.v2.text">علبة تصلح كهدية، دون أي رسوم إضافية.</p>
+          </div>
+          <div class="value-card reveal">
+            <span class="step-num">03</span>
+            <h3 data-i18n="about.v3.title">شفافية</h3>
+            <p data-i18n="about.v3.text">أسعار واضحة، وتوصيل محسوب حسب الولاية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container band-inner reveal">
+        <div>
+          <h2 data-i18n="home.band.title">جاهز لتجربة ROVA؟</h2>
+          <p data-i18n="home.band.text">اختر لونك، واترك الباقي علينا.</p>
+        </div>
+        <a class="btn btn--light" href="order.html" data-i18n="cta.order">اطلب الآن</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pricing.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="data/algeria.js"></script>
+  <script src="data/delivery.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/premium.js"></script>
+</body>
+</html>

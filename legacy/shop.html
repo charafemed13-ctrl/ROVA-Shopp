@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المتجر — ROVA</title>
+  <meta name="description" content="اختر ROVA Noir أو ROVA Blanc. 4 000 دج للزجاجة، 7 000 دج لزجاجتين من نفس اللون. توصيل إلى 58 ولاية.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("rova_lang") === "fr" ? "fr" : "ar";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow" data-i18n="shop.eyebrow">المتجر</p>
+        <h1 data-i18n="shop.title">اختر توقيعك</h1>
+        <p class="page-sub" data-i18n="shop.text">زجاجة واحدة بـ 4 000 دج. زجاجتان من نفس اللون بـ 7 000 دج. التوصيل إلى 58 ولاية.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container product-detail">
+        <!-- GALLERY -->
+        <div class="gallery">
+          <div class="gallery-main">
+            <img id="shop-image" src="images/noir.jpg" alt="ROVA Noir" width="755" height="1021">
+            <span class="gallery-tag" id="gallery-tag">NOIR</span>
+          </div>
+          <div class="gallery-thumbs" role="group" aria-label="Color">
+            <button type="button" class="thumb is-active" data-thumb="noir">
+              <img src="images/noir.jpg" alt="ROVA Noir" width="755" height="1021" loading="lazy">
+              <span data-i18n="common.noir">الأسود</span>
+            </button>
+            <button type="button" class="thumb" data-thumb="blanc">
+              <img src="images/blanc.jpg" alt="ROVA Blanc" width="759" height="1019" loading="lazy">
+              <span data-i18n="common.blanc">الأبيض</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="detail">
+          <p class="product-family" id="detail-family">شرقيّ خشبيّ</p>
+          <h2 id="detail-name">ROVA Noir</h2>
+          <p class="detail-desc" id="detail-desc">عمقٌ ليليّ يفتح على البرغموت والفلفل الأسود، ثم يستقرّ على الأرز والعنبر والمسك.</p>
+
+          <div class="detail-meta">
+            <span class="badge" data-i18n="common.inStock">متوفر</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span data-i18n="common.size">100 مل</span>
+            <span class="meta-sep" aria-hidden="true"></span>
+            <span data-i18n="common.color">اللون</span>
+          </div>
+
+          <div class="swatches" role="radiogroup" aria-label="Color">
+            <button type="button" class="swatch is-active" data-color="noir" role="radio" aria-checked="true">
+              <span class="swatch-dot swatch-dot--noir"></span>
+              <span data-i18n="common.noir">الأسود</span>
+            </button>
+            <button type="button" class="swatch" data-color="blanc" role="radio" aria-checked="false">
+              <span class="swatch-dot swatch-dot--blanc"></span>
+              <span data-i18n="common.blanc">الأبيض</span>
+            </button>
+          </div>
+
+          <div class="notes-block">
+            <p class="notes-title" data-i18n="shop.notesTitle">المكوّنات العطرية</p>
+            <p id="detail-notes">برغموت · فلفل أسود · أرز · عنبر · مسك</p>
+          </div>
+
+          <div class="buy-row">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" data-qty="-1" aria-label="−">−</button>
+              <input id="qty" type="text" inputmode="numeric" value="1" readonly aria-live="polite">
+              <button type="button" data-qty="1" aria-label="+">+</button>
+            </div>
+            <div class="buy-price">
+              <span class="price-lg" id="shop-price">4 000 دج</span>
+              <span class="price-sub" id="shop-sub" data-i18n="common.perBottle">للزجاجة</span>
+            </div>
+          </div>
+
+          <p class="shop-stock" id="shop-stock" hidden></p>
+
+          <p class="save-note" id="shop-save" hidden>
+            <span class="dot"></span><span id="shop-save-text"></span>
+          </p>
+
+          <div class="buy-actions">
+            <button type="button" class="btn btn--block" id="shop-order" data-i18n="cta.order">اطلب الآن</button>
+            <button type="button" class="btn btn--ghost btn--block" id="shop-add" data-i18n="cta.add">أضف إلى الطلب</button>
+          </div>
+
+          <p class="price-hint" id="shop-price-hint" data-i18n="shop.priceHint">1 زجاجة = 4 000 دج · زجاجتان بنفس اللون = 7 000 دج</p>
+          <p class="delivery-note"><span class="dot"></span><span data-i18n="shop.deliveryNote">الدفع عند الاستلام · توصيل 24–72 ساعة</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream section--tight">
+      <div class="container">
+        <div class="duo-banner reveal">
+          <div class="duo-banner-copy">
+            <p class="eyebrow" data-i18n="home.duo.eyebrow">عرض الزجاجتين</p>
+            <h2 data-i18n="home.duo.title">زجاجتان بلونٍ واحد</h2>
+            <p data-i18n="home.duo.text">اختر اللون الذي يشبهك، واحصل على زجاجتين بسعر 7 000 دج بدل 8 000 دج.</p>
+          </div>
+          <a class="btn" href="order.html" data-i18n="cta.order">اطلب الآن</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/pricing.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="data/algeria.js"></script>
+  <script src="data/delivery.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/shop.js"></script>
+  <script src="assets/js/premium.js"></script>
+</body>
+</html>
